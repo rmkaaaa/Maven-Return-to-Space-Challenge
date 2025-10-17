@@ -8,3 +8,8 @@ SEED = 42
 
 def read(name):
     return pd.read_csv(DATA / f"{name}.csv")
+
+
+def unique(ids):
+    if ids.empty or ids.isna().any() or not ids.is_unique:
+        raise ValueError("Expected unique nonempty keys")
