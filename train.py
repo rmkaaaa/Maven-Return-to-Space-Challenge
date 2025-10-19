@@ -18,3 +18,8 @@ def unique(ids):
 def finite(values):
     if not np.isfinite(values).all():
         raise ValueError("Nonfinite result")
+import sqlite3
+
+STATUS = {"Success", "Partial Failure", "Failure", "Prelaunch Failure"}
+
+
