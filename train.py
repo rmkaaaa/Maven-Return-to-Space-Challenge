@@ -23,3 +23,10 @@ import sqlite3
 STATUS = {"Success", "Partial Failure", "Failure", "Prelaunch Failure"}
 
 
+def load_missions():
+    frame = read("space_missions")
+    if set(frame.MissionStatus) != STATUS:
+        raise ValueError("Check outcome labels")
+    return frame
+
+
