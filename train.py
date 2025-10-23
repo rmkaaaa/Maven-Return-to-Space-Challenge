@@ -30,3 +30,10 @@ def load_missions():
     return frame
 
 
+def parse_dates(frame):
+    dates = pd.to_datetime(frame.Date, format="%Y-%m-%d")
+    if dates.isna().any():
+        raise ValueError("Missing launch date")
+    return dates.dt.year
+
+
