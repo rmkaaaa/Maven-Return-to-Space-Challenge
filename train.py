@@ -37,3 +37,7 @@ def parse_dates(frame):
     return dates.dt.year
 
 
+def assign_decades(year):
+    return year // 10 * 10
+
+
