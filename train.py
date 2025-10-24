@@ -45,3 +45,8 @@ def mark_success(frame):
     return frame.MissionStatus.eq("Success").astype(int)
 
 
+def prepare_table(frame):
+    year = parse_dates(frame)
+    return frame.assign(year=year, decade=assign_decades(year), ok=mark_success(frame))
+
+
