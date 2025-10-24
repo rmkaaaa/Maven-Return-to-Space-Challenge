@@ -41,3 +41,7 @@ def assign_decades(year):
     return year // 10 * 10
 
 
+def mark_success(frame):
+    return frame.MissionStatus.eq("Success").astype(int)
+
+
