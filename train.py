@@ -50,3 +50,9 @@ def prepare_table(frame):
     return frame.assign(year=year, decade=assign_decades(year), ok=mark_success(frame))
 
 
+def open_database(frame):
+    db = sqlite3.connect(":memory:")
+    frame.to_sql("missions", db, index=False)
+    return db
+
+
