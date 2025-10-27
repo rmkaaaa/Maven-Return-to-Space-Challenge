@@ -56,3 +56,11 @@ def open_database(frame):
     return db
 
 
+def summarize_decades(db):
+    return pd.read_sql_query("""
+        SELECT decade, COUNT(*) AS missions, SUM(ok) AS successes,
+               ROUND(AVG(ok)*100, 2) AS success_pct, COUNT(Price) AS priced
+        FROM missions GROUP BY decade ORDER BY decade
+    """, db)
+
+
