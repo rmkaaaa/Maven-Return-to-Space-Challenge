@@ -73,3 +73,7 @@ def compare_operators(db):
     """, db)
 
 
+def bar(percent):
+    return "█" * round(percent / 5)
+
+
