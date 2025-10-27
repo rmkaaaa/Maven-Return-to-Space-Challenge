@@ -64,3 +64,12 @@ def summarize_decades(db):
     """, db)
 
 
+def compare_operators(db):
+    return pd.read_sql_query("""
+        SELECT Company, COUNT(*) AS missions, SUM(ok) AS successes,
+               ROUND(AVG(ok)*100, 2) AS success_pct
+        FROM missions GROUP BY Company HAVING COUNT(*) >= 100
+        ORDER BY missions DESC, Company
+    """, db)
+
+
