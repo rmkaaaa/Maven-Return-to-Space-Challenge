@@ -77,3 +77,7 @@ def bar(percent):
     return "█" * round(percent / 5)
 
 
+def format_period(row):
+    return f"| {int(row.decade)}s | {int(row.missions)} | {row.success_pct:.1f}% | {bar(row.success_pct)} |"
+
+
