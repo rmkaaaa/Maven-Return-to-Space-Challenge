@@ -81,3 +81,9 @@ def format_period(row):
     return f"| {int(row.decade)}s | {int(row.missions)} | {row.success_pct:.1f}% | {bar(row.success_pct)} |"
 
 
+def build_chart(periods):
+    lines = ["# Spaceflight reliability", "", "1957–July 2022 · Each block represents five percentage points.",
+             "", "| Decade | Missions | Success | Share |", "|---|---:|---:|---|"]
+    return lines + [format_period(r) for r in periods.itertuples()]
+
+
