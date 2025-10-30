@@ -87,3 +87,8 @@ def build_chart(periods):
     return lines + [format_period(r) for r in periods.itertuples()]
 
 
+def describe_leader(operators):
+    first = operators.iloc[0]
+    return f"{first.Company} logged the most missions ({first.missions}), with {first.success_pct}% successful."
+
+
