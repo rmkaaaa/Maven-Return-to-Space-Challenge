@@ -92,3 +92,10 @@ def describe_leader(operators):
     return f"{first.Company} logged the most missions ({first.missions}), with {first.success_pct}% successful."
 
 
+def write_report(periods, operators):
+    lines = build_chart(periods)
+    lines.extend(["", describe_leader(operators), "",
+                  "The first and last decades have partial coverage. Only full successes count."])
+    Path("report.md").write_text(chr(10).join(lines) + chr(10))
+
+
