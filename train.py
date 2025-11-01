@@ -99,3 +99,11 @@ def write_report(periods, operators):
     Path("report.md").write_text(chr(10).join(lines) + chr(10))
 
 
+def main():
+    db = open_database(prepare_table(load_missions()))
+    periods = summarize_decades(db)
+    operators = compare_operators(db)
+    db.close()
+    periods.to_csv("periods.csv", index=False)
+    operators.to_csv("scores.csv", index=False)
+    write_report(periods, operators)
