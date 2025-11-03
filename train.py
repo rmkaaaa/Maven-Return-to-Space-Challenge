@@ -107,3 +107,7 @@ def main():
     periods.to_csv("periods.csv", index=False)
     operators.to_csv("scores.csv", index=False)
     write_report(periods, operators)
+
+
+if __name__ == "__main__":
+    main()
