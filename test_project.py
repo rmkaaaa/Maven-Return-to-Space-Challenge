@@ -13,3 +13,7 @@ class Checks(unittest.TestCase):
     def test_empty_keys(self):
         with self.assertRaises(ValueError):
             t.unique(pd.Series([], dtype=int))
+
+    def test_duplicate_keys(self):
+        with self.assertRaises(ValueError):
+            t.unique(pd.Series([1, 1]))
