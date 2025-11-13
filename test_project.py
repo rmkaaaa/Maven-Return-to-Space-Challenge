@@ -21,3 +21,7 @@ class Checks(unittest.TestCase):
     def test_missing_keys(self):
         with self.assertRaises(ValueError):
             t.unique(pd.Series([np.nan]))
+
+    def test_infinite_values(self):
+        with self.assertRaises(ValueError):
+            t.finite(np.array([np.inf]))
