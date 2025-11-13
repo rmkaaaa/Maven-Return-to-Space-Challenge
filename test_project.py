@@ -17,3 +17,7 @@ class Checks(unittest.TestCase):
     def test_duplicate_keys(self):
         with self.assertRaises(ValueError):
             t.unique(pd.Series([1, 1]))
+
+    def test_missing_keys(self):
+        with self.assertRaises(ValueError):
+            t.unique(pd.Series([np.nan]))
