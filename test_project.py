@@ -25,3 +25,6 @@ class Checks(unittest.TestCase):
     def test_infinite_values(self):
         with self.assertRaises(ValueError):
             t.finite(np.array([np.inf]))
+
+    def test_launch_count(self):
+        self.assertTrue(len(t.load_missions())==4630)
