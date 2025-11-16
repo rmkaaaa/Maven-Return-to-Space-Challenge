@@ -28,3 +28,6 @@ class Checks(unittest.TestCase):
 
     def test_launch_count(self):
         self.assertTrue(len(t.load_missions())==4630)
+
+    def test_first_year(self):
+        self.assertTrue(t.parse_dates(t.load_missions()).min()==1957)
