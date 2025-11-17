@@ -31,3 +31,6 @@ class Checks(unittest.TestCase):
 
     def test_first_year(self):
         self.assertTrue(t.parse_dates(t.load_missions()).min()==1957)
+
+    def test_last_year(self):
+        self.assertTrue(t.parse_dates(t.load_missions()).max()==2022)
