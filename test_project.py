@@ -37,3 +37,6 @@ class Checks(unittest.TestCase):
 
     def test_decade(self):
         self.assertTrue(t.assign_decades(1999)==1990)
+
+    def test_full_success(self):
+        self.assertTrue(t.mark_success(t.load_missions()).sum()==4162)
