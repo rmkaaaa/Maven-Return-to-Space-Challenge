@@ -40,3 +40,6 @@ class Checks(unittest.TestCase):
 
     def test_full_success(self):
         self.assertTrue(t.mark_success(t.load_missions()).sum()==4162)
+
+    def test_operator_threshold(self):
+        self.assertTrue(s.missions.min()>=100)
