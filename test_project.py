@@ -43,3 +43,6 @@ class Checks(unittest.TestCase):
 
     def test_operator_threshold(self):
         self.assertTrue(s.missions.min()>=100)
+
+    def test_order(self):
+        self.assertTrue(s.missions.is_monotonic_decreasing)
