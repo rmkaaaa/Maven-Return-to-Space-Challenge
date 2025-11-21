@@ -46,3 +46,6 @@ class Checks(unittest.TestCase):
 
     def test_order(self):
         self.assertTrue(s.missions.is_monotonic_decreasing)
+
+    def test_percentages(self):
+        self.assertTrue(np.allclose(s.success_pct,s.successes/s.missions*100,atol=.0051))
