@@ -49,3 +49,6 @@ class Checks(unittest.TestCase):
 
     def test_percentages(self):
         self.assertTrue(np.allclose(s.success_pct,s.successes/s.missions*100,atol=.0051))
+
+    def test_coverage(self):
+        self.assertTrue(pd.read_csv("periods.csv").missions.sum()==4630)
