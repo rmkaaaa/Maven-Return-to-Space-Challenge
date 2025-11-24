@@ -52,3 +52,6 @@ class Checks(unittest.TestCase):
 
     def test_coverage(self):
         self.assertTrue(pd.read_csv("periods.csv").missions.sum()==4630)
+
+    def test_bar_scale(self):
+        self.assertTrue(len(t.bar(100))==20)
