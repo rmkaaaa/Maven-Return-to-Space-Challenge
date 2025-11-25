@@ -55,3 +55,6 @@ class Checks(unittest.TestCase):
 
     def test_bar_scale(self):
         self.assertTrue(len(t.bar(100))==20)
+
+    def test_report(self):
+        self.assertTrue("1957" in t.Path("report.md").read_text())
