@@ -10,4 +10,17 @@ SQLite groups launches by decade and operator. The operator table includes organ
 
 See [the chart](report.md), [decade totals](periods.csv) and [operators](scores.csv). The partial 2020s cannot be compared by raw volume with complete decades.
 
+## Reproduce
+
+Place the inputs listed in inputs.sha256 under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+Only aggregate results are tracked.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
