@@ -8,4 +8,6 @@ All records enter the denominator, including prelaunch failures. Only 4,162 full
 
 SQLite groups launches by decade and operator. The operator table includes organizations with 100 or more missions to limit small-sample effects.
 
+See [the chart](report.md), [decade totals](periods.csv) and [operators](scores.csv). The partial 2020s cannot be compared by raw volume with complete decades.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
